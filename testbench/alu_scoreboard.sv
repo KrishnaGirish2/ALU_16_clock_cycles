@@ -146,12 +146,17 @@ if(two_op_operation()) begin
 	if(op1_valid && !op2_valid) begin
 		if(wait_count<16) wait_count++;
 		else exp_err=1;
+		return
 	end
 	else if(op2_valid && !op1_valid) begin
 		if(wait_count <16) wait_count++;
 		else exp_err=1;
+		return
 	end
-	else if(!(op1_valid && op2_valid)) return;
+	else if(!(op1_valid && op2_valid)) begin
+		exp_err=1;
+		return;
+	end
 
 end
 	
@@ -174,9 +179,6 @@ endcase
 end
 end
 
-
-
-exp_res=exp_res;
 exp_cout=0;
 exp_oflow=0;
 exp_g=0;
